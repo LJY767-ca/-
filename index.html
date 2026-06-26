@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>心流 · 性格色彩测试</title>
+  <!-- 字体与图标库 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', 'Segoe UI', sans-serif;
+      background: linear-gradient(145deg, #f5edfa 0%, #e2d4ec 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      margin: 0;
+    }
+
+    /* 主卡片 – 磨砂玻璃效果 */
+    .test-container {
+      max-width: 720px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 56px;
+      padding: 34px 30px 40px;
+      box-shadow: 0 30px 60px -16px rgba(60, 30, 80, 0.25), 0 6px 20px 0 rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: all 0.25s ease;
+    }
+
+    /* 头部 */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(160, 120, 180, 0.15);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .header h1 {
+      font-weight: 600;
+      font-size: 1.9rem;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #5a3a75, #9a78b5);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header h1 i {
+      font-size: 2rem;
+      color: #8b6ba8;
+      background: rgba(139, 107, 168, 0.15);
+      padding: 8px 10px;
+      border-radius: 40px;
+    }
+
+    .progress-badge {
+      background: rgba(95, 59, 122, 0.10);
+      padding: 6px 18px 6px 16px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #4b2e63;
+      border: 1px solid rgba(139, 107, 168, 0.2);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .progress-badge i {
+      font-size: 0.9rem;
+      color: #7b5c97;
+    }
+
+    /* 进度条 */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(180, 150, 200, 0.25);
+      border-radius: 30px;
+      margin: 8px 0 28px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #b38bcb, #7b5c97);
+      border-radius: 30px;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 14px #b38bcb77;
+    }
+
+    /* 问题区域 */
+    .question-area {
+      margin: 6px 0 12px;
+    }
+
+    .question-text {
+      font-weight: 600;
+      font-size: 1.8rem;
+      line-height: 1.35;
+      color: #2b1b36;
+      margin-bottom: 28px;
+      min-height: 4.5rem;
+      padding: 0 4px;
+      letter-spacing: -0.2px;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .option-item {
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1.5px solid rgba(180, 150, 200, 0.2);
+      border-radius: 80px;
+      padding: 16px 24px;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #2a1c33;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    .option-item:hover {
+      background: rgba(255, 255, 255, 0.8);
+      border-color: #b38bcb;
+      transform: scale(1.01);
+      box-shadow: 0 10px 22px -14px rgba(70, 30, 90, 0.25);
+    }
+
+    .option-item.selected {
+      background: linear-gradient(135deg, #e4d2ef, #d2bae3);
+      border-color: #8b6ba8;
+      box-shadow: 0 10px 22px -10px #7b5c9760;
+    }
+
+    .option-item .letter {
+      width: 38px;
+      height: 38px;
+      background: rgba(139, 107, 168, 0.12);
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #4f3468;
+      font-size: 1rem;
+      transition: 0.2s;
+      flex-shrink: 0;
+    }
+
+    .option-item.selected .letter {
+      background: #7b5c97;
+      color: white;
+    }
+
+    .option-item .option-text {
+      flex: 1;
+    }
+
+    /* 底部按钮组 */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .btn {
+      border: none;
+      background: rgba(235, 220, 245, 0.5);
+      backdrop-filter: blur(4px);
+      padding: 14px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #3c284b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      flex: 1 1 auto;
+      min-width: 120px;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #8b6ba8, #a882c4);
+      color: white;
+      border: none;
+      box-shadow: 0 8px 18px -8px #6f4d8b;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px -10px #6f4d8b;
+      background: linear-gradient(135deg, #9675b3, #b38bcb);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+      filter: grayscale(0.3);
+    }
+
+    .btn-secondary {
+      background: rgba(230, 215, 240, 0.5);
+      border: 1px solid rgba(139, 107, 168, 0.2);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(230, 215, 240, 0.8);
+    }
+
+    /* 结果卡片 */
+    .result-box {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(8px);
+      border-radius: 40px;
+      padding: 28px 26px 32px;
+      margin-top: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      text-align: center;
+    }
+
+    .result-box h2 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #3a2549;
+      margin-bottom: 12px;
+    }
+
+    .result-box .result-icon {
+      font-size: 3.8rem;
+      color: #8b6ba8;
+      background: rgba(139, 107, 168, 0.10);
+      width: 90px;
+      height: 90px;
+      line-height: 90px;
+      border-radius: 60px;
+      margin: 10px auto 18px;
+      display: inline-block;
+    }
+
+    .result-box .result-desc {
+      font-size: 1.2rem;
+      color: #2d1d39;
+      background: rgba(255, 255, 255, 0.4);
+      padding: 18px 20px;
+      border-radius: 40px;
+      line-height: 1.6;
+      max-width: 90%;
+      margin: 0 auto 20px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .result-box .btn {
+      margin-top: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .fade-in {
+      animation: fadeUp 0.4s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 响应式微调 */
+    @media (max-width: 480px) {
+      .test-container { padding: 24px 18px 30px; }
+      .header h1 { font-size: 1.5rem; }
+      .question-text { font-size: 1.4rem; }
+      .option-item { padding: 14px 18px; font-size: 1.0rem; gap: 14px; }
+      .btn { padding: 12px 20px; font-size: 1rem; min-width: 100px; }
+      .progress-badge { font-size: 0.8rem; padding: 4px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="test-container" id="app">
+    <!-- 头部 -->
+    <div class="header">
+      <h1><i class="fas fa-feather-alt"></i> 心流·色彩</h1>
+      <span class="progress-badge"><i class="fas fa-circle"></i> <span id="questionCounter">1 / 6</span></span>
+    </div>
+
+    <!-- 进度条 -->
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+    </div>
+
+    <!-- 动态主区域：问题或结果 -->
+    <div id="mainContent">
+      <!-- 由 JavaScript 渲染 -->
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      // ---------- 测试数据 ----------
+      const questions = [
+        {
+          text: "你在人群中更倾向于？",
+          options: ["静静观察，享受独处", "主动交流，成为焦点", "随和融入，不争不抢", "带领气氛，充满热情"]
+        },
+        {
+          text: "面对压力时，你通常？",
+          options: ["冷静分析，独自消化", "找人倾诉，寻求支持", "转移注意，放松自己", "积极行动，解决问题"]
+        },
+        {
+          text: "你更喜欢哪种环境？",
+          options: ["安静有序，井井有条", "温馨舒适，有人情味", "自由随性，充满创意", "热闹活跃，能量满满"]
+        },
+        {
+          text: "做决定时，你更依赖？",
+          options: ["逻辑与事实", "直觉与感受", "经验与习惯", "灵感与冲动"]
+        },
+        {
+          text: "别人通常怎么形容你？",
+          options: ["沉着可靠", "温暖友善", "灵活随和", "充满活力"]
+        },
+        {
+          text: "你希望生活更偏向？",
+          options: ["稳定与计划", "联结与情感", "变化与新奇", "挑战与成就"]
+        }
+      ];
+
+      // 色彩结果映射 (四种风格)
+      const results = [
+        { 
+          title: "宁静蓝 · 沉思者", 
+          icon: "fa-solid fa-water", 
+          desc: "你内心深邃，善于自省。像静谧的湖水，理性且沉稳，是朋友眼中可靠的港湾。" 
+        },
+        { 
+          title: "温暖粉 · 关怀者", 
+          icon: "fa-solid fa-heart", 
+          desc: "你温柔体贴，共情力强。像春日暖阳，总能用善意和真诚照亮他人的世界。" 
+        },
+        { 
+          title: "大地绿 · 平衡者", 
+          icon: "fa-solid fa-leaf", 
+          desc: "你包容随和，追求和谐。像茂盛的森林，在变动中保持从容，给人安稳的力量。" 
+        },
+        { 
+          title: "火焰橙 · 行动者", 
+          icon: "fa-solid fa-fire", 
+          desc: "你热情果断，充满能量。像跳动的火焰，用感染力带领大家向前，拥抱挑战。" 
+        }
+      ];
+
+      // ---------- 状态 ----------
+      let currentQuestionIndex = 0;
+      const totalQuestions = questions.length;
+      let selectedAnswers = new Array(totalQuestions).fill(null); // 存储选中的选项索引
+
+      // DOM 元素
+      const mainContent = document.getElementById('mainContent');
+      const counterSpan = document.getElementById('questionCounter');
+      const progressFill = document.getElementById('progressFill');
+
+      // ---------- 辅助函数 ----------
+      function updateProgress() {
+        const answeredCount = selectedAnswers.filter(a => a !== null).length;
+        const percent = (answeredCount / totalQuestions) * 100;
+        progressFill.style.width = Math.min(percent, 100) + '%';
+        // 更新计数器文字
+        if (currentQuestionIndex < totalQuestions) {
+          counterSpan.textContent = `${currentQuestionIndex + 1} / ${totalQuestions}`;
+        } else {
+          counterSpan.textContent = `${totalQuestions} / ${totalQuestions}`;
+        }
+      }
+
+      // 判断是否所有题目都已作答 (用于“查看结果”按钮)
+      function allAnswered() {
+        return selectedAnswers.every(a => a !== null);
+      }
+
+      // 计算得分最高的色彩类型 (0:蓝,1:粉,2:绿,3:橙)
+      function getResultIndex() {
+        // 统计每个选项被选择的次数 (因为每个题目4个选项对应4种色彩)
+        const score = [0, 0, 0, 0]; // 蓝,粉,绿,橙
+        for (let i = 0; i < selectedAnswers.length; i++) {
+          const ans = selectedAnswers[i];
+          if (ans !== null) {
+            // 选项索引 0,1,2,3 分别映射到四种色彩
+            score[ans] = (score[ans] || 0) + 1;
+          }
+        }
+        // 找到最高分的索引 (如果有并列，取第一个)
+        let maxIdx = 0;
+        let maxVal = score[0];
+        for (let i = 1; i < score.length; i++) {
+          if (score[i] > maxVal) {
+            maxVal = score[i];
+            maxIdx = i;
+          }
+        }
+        return maxIdx;
+      }
+
+      // 渲染当前题目或结果
+      function render() {
+        // 如果所有题目都已答完，并且当前索引等于总题目数，则展示结果
+        if (currentQuestionIndex >= totalQuestions && allAnswered()) {
+          renderResult();
+          return;
+        }
+
+        // 如果所有题目答完但还没展示结果 (点击“查看结果”触发)
+        if (currentQuestionIndex === totalQuestions && allAnswered()) {
+          renderResult();
+          return;
+        }
+
+        // 否则渲染题目
+        renderQuestion();
+      }
+
+      // 渲染题目
+      function renderQuestion() {
+        const q = questions[currentQuestionIndex];
+        const selectedIdx = selectedAnswers[currentQuestionIndex];
+        const letters = ['A', 'B', 'C', 'D'];
+
+        let html = `
+          <div class="question-area fade-in">
+            <div class="question-text">${q.text}</div>
+            <div class="options-grid">
+        `;
+
+        q.options.forEach((opt, idx) => {
+          const selectedClass = (selectedIdx === idx) ? 'selected' : '';
+          html += `
+            <div class="option-item ${selectedClass}" data-opt-index="${idx}">
+              <span class="letter">${letters[idx]}</span>
+              <span class="option-text">${opt}</span>
+            </div>
+          `;
+        });
+
+        html += `
+            </div>
+            <div class="action-bar">
+              <button class="btn btn-secondary" id="prevBtn" ${currentQuestionIndex === 0 ? 'disabled' : ''}>
+                <i class="fas fa-arrow-left"></i> 上一题
+              </button>
+              <button class="btn btn-primary" id="nextBtn">
+                ${currentQuestionIndex === totalQuestions - 1 ? '查看结果' : '下一题 <i class="fas fa-arrow-right"></i>'}
+              </button>
+            </div>
+          </div>
+        `;
+
+        mainContent.innerHTML = html;
+        updateProgress();
+
+        // ---------- 事件绑定 ----------
+        // 选项点击
+        document.querySelectorAll('.option-item').forEach(el => {
+          el.addEventListener('click', function(e) {
+            const idx = parseInt(this.dataset.optIndex, 10);
+            // 更新选择
+            selectedAnswers[currentQuestionIndex] = idx;
+            // 重新渲染当前题目 (更新样式)
+            renderQuestion();
+          });
+        });
+
+        // 上一题
+        const prevBtn = document.getElementById('prevBtn');
+        if (prevBtn) {
+          prevBtn.addEventListener('click', function() {
+            if (currentQuestionIndex > 0) {
+              currentQuestionIndex--;
+              render();
+            }
+          });
+        }
+
+        // 下一题 / 查看结果
+        const nextBtn = document.getElementById('nextBtn');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function() {
+            // 如果当前题目未选择，轻提醒
+            if (selectedAnswers[currentQuestionIndex] === null) {
+              // 简单反馈：选项闪烁或提示（这里用轻震动感）
+              const options = document.querySelectorAll('.option-item');
+              options.forEach(opt => opt.style.transition = 'all 0.1s');
+              options.forEach(opt => opt.style.borderColor = '#c9a0d6');
+              setTimeout(() => {
+                options.forEach(opt => opt.style.borderColor = '');
+              }, 300);
+              return;
+            }
+
+            // 如果是最后一题，且所有题目已答完，展示结果
+            if (currentQuestionIndex === totalQuestions - 1) {
+              if (allAnswered()) {
+                currentQuestionIndex = totalQuestions; // 跳转到结果状态
+                render();
+              }
+              return;
+            }
+
+            // 正常下一题
+            if (currentQuestionIndex < totalQuestions - 1) {
+              currentQuestionIndex++;
+              render();
+            }
+          });
+        }
+
+        // 键盘可访问性（可选）
+      }
+
+      // 渲染结果页面
+      function renderResult() {
+        const resultIdx = getResultIndex();
+        const result = results[resultIdx];
+        // 额外：如果所有答案都是 null (不可能，但防御)
+        if (selectedAnswers.every(a => a === null)) {
+          // 兜底
+          currentQuestionIndex = 0;
+          render();
+          return;
+        }
+
+        let html = `
+          <div class="result-box fade-in">
+            <div class="result-icon"><i class="${result.icon}"></i></div>
+            <h2>✨ ${result.title}</h2>
+            <div class="result-desc">${result.desc}</div>
+            <button class="btn btn-primary" id="restartBtn"><i class="fas fa-undo-alt"></i> 重新测试</button>
+          </div>
+        `;
+
+        mainContent.innerHTML = html;
+        // 进度条填满
+        progressFill.style.width = '100%';
+        counterSpan.textContent = `${totalQuestions} / ${totalQuestions}`;
+
+        // 重新测试
+        document.getElementById('restartBtn').addEventListener('click', function() {
+          // 重置所有状态
+          currentQuestionIndex = 0;
+          selectedAnswers = new Array(totalQuestions).fill(null);
+          render();
+        });
+      }
+
+      // ---------- 初始化 ----------
+      render();
+    })();
+  </script>
+</body>
+</html>
